@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <link rel="manifest" href="manifest.json">
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clima y Radar en Izalco</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f8ff;
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+    }
+    #clima {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    iframe {
+      width: 100%;
+      height: 600px;
+      border: none;
+      border-radius: 10px;
+    }
+    @media (max-width: 600px) {
+      body {
+        padding: 10px;
+      }
+      iframe {
+        height: 400px;
+      }
+      #clima {
+        padding: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>🌤️ Clima Actual y Radar Meteorológico - Izalco</h1>
+
+  <div id="clima">
+    Cargando datos del clima...
+  </div>
+
+  <!-- Radar meteorológico embebido desde Windy.com -->
+  <iframe src="https://embed.windy.com/embed2.html?lat=13.74472&lon=-89.67306&detailLat=13.74472&detailLon=-89.67306&width=100%&height=600&zoom=9&level=surface&overlay=rain&menu=&message=true&marker=true&calendar=now&pressure=true&type=map&location=coordinates&detail=true&metricWind=km/h&metricTemp=%C2%B0C" allowfullscreen></iframe>
+
+  <script>
+    const latitude = 13.74472;
+    const longitude = -89.67306;
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current_weather=true`;
+
+    fetch(url)
+      .then(response => response.json())
+      .then(data => {
+        const clima = data.current_weather;
+        document.getElementById("clima").innerHTML = `
+          <p><strong>🌡️ Temperatura:</strong> ${clima.temperature}°C</p>
+          <p><strong>💨 Viento:</strong> ${clima.windspeed} km/h</p>
+          <p><strong>🕒 Hora:</strong> ${clima.time}</p>
+        `;
+      })
+      .catch(error => {
+        document.getElementById("clima").innerHTML = "❌ Error al obtener el clima.";
+        console.error(error);
+      });
+  </script>
+
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function() {
+      navigator.serviceWorker.register('service-worker.js');
+    });
+  }
+</script>
+
+</body>
+</html>
