@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Radar y Clima - SNET</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1"> <!-- ✅ Optimizado para móvil -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<!-- Encabezado -->
+<nav class="navbar navbar-dark bg-primary mb-4">
+  <div class="container-fluid">
+    <span class="navbar-brand mb-0 h1">🌦 Radar Meteorológico de El Salvador</span>
+  </div>
+</nav>
+
+<div class="container">
+
+    <!-- Radar SNET -->
+    <h2 class="text-center mb-3">🌧 Radar del SNET</h2>
+    <div class="ratio ratio-16x9 mb-5">
+        <iframe src="https://www.snet.gob.sv/googlemaps/radares/radaresSV8.php" 
+                style="border:0;" allowfullscreen></iframe>
+    </div>
+
+    <!-- Mapa interactivo Windy -->
+    <h2 class="text-center mb-3">🌍 Mapa Interactivo (Windy - Lluvia)</h2>
+    <div class="ratio ratio-16x9 mb-5">
+        <iframe src="https://embed.windy.com/embed2.html?lat=13.7&lon=-89.2&zoom=6&overlay=rain" 
+                style="border:0;" allowfullscreen></iframe>
+    </div>
+
+    <!-- Widgets de clima actual -->
+    <h2 class="text-center mb-3">🌡 Clima Actual en Ciudades</h2>
+    <div class="row text-center mb-5">
+        <div class="col-12 col-md-4 mb-3">
+            <a class="weatherwidget-io" href="https://forecast7.com/es/13d69n89d19/san-salvador/"
+               data-label_1="SAN SALVADOR" data-label_2="CLIMA"
+               data-theme="original">SAN SALVADOR CLIMA</a>
+        </div>
+        <div class="col-12 col-md-4 mb-3">
+            <a class="weatherwidget-io" href="https://forecast7.com/es/13d99n89d56/santa-ana/"
+               data-label_1="SANTA ANA" data-label_2="CLIMA"
+               data-theme="original">SANTA ANA CLIMA</a>
+        </div>
+        <div class="col-12 col-md-4 mb-3">
+            <a class="weatherwidget-io" href="https://forecast7.com/es/13d48n88d18/san-miguel/"
+               data-label_1="SAN MIGUEL" data-label_2="CLIMA"
+               data-theme="original">SAN MIGUEL CLIMA</a>
+        </div>
+    </div>
+
+    <!-- Enlace a avisos oficiales -->
+    <div class="alert alert-warning text-center">
+        ⚠️ Consulta los <a href="https://www.snet.gob.sv/ver/meteorologia/" target="_blank" class="alert-link">
+        avisos meteorológicos oficiales del SNET</a>.
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="bg-dark text-white text-center py-3 mt-4">
+    <p class="mb-0">🌐 Fuente de datos: 
+        <a href="https://www.snet.gob.sv/" target="_blank" class="text-white fw-bold">SNET - MARN</a> & 
+        <a href="https://windy.com" target="_blank" class="text-white fw-bold">Windy</a> & 
+        <a href="https://weatherwidget.io/" target="_blank" class="text-white fw-bold">WeatherWidget.io</a>
+    </p>
+</footer>
+
+<!-- Script del widget -->
+<script>
+!function(d,s,id){
+    var js,fjs=d.getElementsByTagName(s)[0];
+    if(!d.getElementById(id)){
+        js=d.createElement(s);js.id=id;
+        js.src='https://weatherwidget.io/js/widget.min.js';
+        fjs.parentNode.insertBefore(js,fjs);
+    }
+}(document,'script','weatherwidget-io-js');
+</script>
+
+</body>
+</html>
